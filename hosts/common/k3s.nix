@@ -24,6 +24,6 @@
   };
 
   environment.variables = {
-    KUBECONFIG="etc/rancher/k3s/k3s.yaml";
+    KUBECONFIG = "/etc/rancher/k3s/k3s.yaml";
   };
 }

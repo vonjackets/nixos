@@ -65,6 +65,7 @@
     ../common/k3s.nix
     ../common/incus.nix
     ./homelab.nix
+    ./blitz-testkey.nix
   ];
 
   # NVIDIA + Proton tuning. NVAPI unlocks DLSS Frame Generation under Proton,
