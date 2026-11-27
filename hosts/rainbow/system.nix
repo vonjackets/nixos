@@ -133,6 +133,9 @@
     (lib.hiPrio btop-cuda)
     # Kubernetes desktop client, built from the st8ks flake input.
     st8ks.packages.${pkgs.stdenv.hostPlatform.system}.default
+    # Not in nixpkgs: built here from pinned tags (../../pkgs).
+    (pkgs.callPackage ../../pkgs/gitea-cli.nix { }) # gt, the Gitea CLI
+    (pkgs.callPackage ../../pkgs/leaf.nix { }) # leaf, a terminal Markdown previewer
   ];
 
   # Ollama is only used ad hoc (app testing), so it doesn't start at boot:
