@@ -120,6 +120,12 @@
     memoryPercent = 50;
   };
 
+  # Nix 2.35: 2.34's daemon wakes every derivation waiting for a build slot each time a build finishes, and a worker keeps
+  # what each wakeup allocated (~8 MB per derivation built) until its client exits. Blitz's plan-built workspace (~5000
+  # derivations) took one worker past 47 GB on 2026-12-01. Fixed in 2.35.0 (NixOS/nix 6fae3a2); 2.35.2 fixes the assertion
+  # that fix introduced. Drop this once the default nix is 2.35.2 or later.
+  nix.package = pkgs.nixVersions.nix_2_35;
+
   environment.systemPackages = with pkgs; [
     gh
     litellm
